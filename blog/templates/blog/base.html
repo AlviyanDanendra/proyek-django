@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Blog{% endblock %}</title>
+</head>
+<body>
+  <header>
+    <a href="{% url 'post_list' %}">Beranda</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'post_new' %}">Posting baru</a>
+      <span>Halo, {{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Keluar</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Masuk</a>
+      <a href="{% url 'signup' %}">Daftar</a>
+    {% endif %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Daftar Tulisan{% endblock %}
+
+{% block content %}
+<h1>Daftar Tulisan</h1>
+{% for post in posts %}
+  <article>
+    <h2><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+    <p>Diterbitkan: {{ post.published_date }} · Oleh {{ post.author.username }}</p>
+    <p>{{ post.text|linebreaksbr }}</p>
+    <a href="{% url 'post_detail' pk=post.pk %}">Komentar: {{ post.approved_comments_count }}</a>
+  </article>
+{% empty %}
+  <p>Belum ada tulisan yang diterbitkan.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Tulisan{% endblock %}
+
+{% block content %}
+<h1>Tulisan</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Simpan</button>
+</form>
+{% endblock %}

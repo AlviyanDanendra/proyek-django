@@ -1,0 +1,13 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Tambah Komentar{% endblock %}
+
+{% block content %}
+<h1>Komentar untuk: {{ post.title }}</h1>
+<p>Komentar akan ditampilkan setelah disetujui admin.</p>
+<form method="post" class="post-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Kirim komentar</button>
+</form>
+{% endblock %}
