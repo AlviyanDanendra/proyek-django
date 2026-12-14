@@ -1,12 +1,17 @@
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
-
+from tinymce.models import HTMLField
 
 class Post(models.Model):
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
-    text = models.TextField()
+    text = HTMLField()
+    header_image = models.ImageField(
+        upload_to='post_images/',
+        blank=True,
+        null=True
+    )
     created_date = models.DateTimeField(default=timezone.now)
     published_date = models.DateTimeField(blank=True, null=True)
 
