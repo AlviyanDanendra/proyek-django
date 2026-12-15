@@ -1,0 +1,27 @@
+
+{% extends 'blog/base.html' %}
+
+{% block content %}
+
+    <h2>Daftar Postingan</h2>
+    <a href="{% url 'post_new' %}">+ Buat Postingan Baru</a>
+
+    {% for post in posts %}
+        <article class="post">
+<h2>
+    <a href="{% url 'post_detail' pk=post.pk %}">
+        {{ post.title }}
+    </a>
+</h2>
+            <p>{{ post.text|linebreaksbr }}</p>
+
+            <small>
+                Dibuat: {{ post.created_date }}
+            </small>
+        </article>
+
+    {% empty %}
+        <p>Belum ada postingan.</p>
+    {% endfor %}
+
+{% endblock %}
