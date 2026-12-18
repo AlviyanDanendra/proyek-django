@@ -1,26 +1,27 @@
+
 {% extends 'blog/base.html' %}
 
-{% block title %}{{ post.title }}{% endblock %}
-
 {% block content %}
-<article>
-  <h1>{{ post.title }}</h1>
-  <p>Diterbitkan: {{ post.published_date }} · Oleh {{ post.author.username }}</p>
-  <p>{{ post.text|linebreaks }}</p>
-  {% if user.is_authenticated and user == post.author or user.is_staff %}
-    <a href="{% url 'post_edit' pk=post.pk %}">Edit tulisan</a>
-  {% endif %}
+
+<article class="post">
+    <h2>{{ post.title }}</h2>
+
+    <p>{{ post.text|linebreaksbr }}</p>
+
+    <small>
+        Dibuat: {{ post.created_date }}
+    </small>
 </article>
-<hr>
-<h2>Komentar</h2>
-<a href="{% url 'add_comment_to_post' pk=post.pk %}">Tambah komentar</a>
-{% for comment in comments %}
-  <div class="comment">
-    <p><small>{{ comment.created_date }}</small></p>
-    <strong>{{ comment.author }}</strong>
-    <p>{{ comment.text|linebreaks }}</p>
-  </div>
-{% empty %}
-  <p>Belum ada komentar yang disetujui.</p>
-{% endfor %}
+
+{% if user.is_authenticated %}
+    <a href="{% url 'post_edit' pk=post.pk %}">
+        Edit Postingan
+    </a>
+
+    <a href="{% url 'post_delete' pk=post.pk %}">
+        Hapus Postingan
+    </a>
+{% endif %}
+<a href="{% url 'post_list' %}">Kembali ke daftar postingan</a>
+
 {% endblock %}

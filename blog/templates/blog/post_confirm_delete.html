@@ -1,0 +1,16 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>Hapus Postingan</h2>
+
+    <p>Apakah Anda yakin ingin menghapus postingan "{{ post.title }}"?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Ya, Hapus</button>
+    </form>
+
+    <a href="{% url 'post_detail' pk=post.pk %}">
+        Batal
+    </a>
+{% endblock %}
