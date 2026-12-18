@@ -1,0 +1,12 @@
+
+{% extends 'blog/base.html' %}
+
+{% block content %}
+    <h2>Postingan Baru</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Simpan Postingan</button>
+    </form>
+{% endblock %}
