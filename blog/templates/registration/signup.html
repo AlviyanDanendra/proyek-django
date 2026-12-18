@@ -1,0 +1,11 @@
+{% extends 'blog/base.html' %}
+{% block title %}Daftar Akun{% endblock %}
+{% block content %}
+<h1>Daftar Akun</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Daftar</button>
+</form>
+<p>Setelah mendaftar, masuk menggunakan akun barumu.</p>
+{% endblock %}
