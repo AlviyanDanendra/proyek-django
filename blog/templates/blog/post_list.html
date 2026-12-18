@@ -1,27 +1,18 @@
-
-{% extends 'blog/base.html' %}
-
-{% block content %}
-
-    <h2>Daftar Postingan</h2>
-    <a href="{% url 'post_new' %}">+ Buat Postingan Baru</a>
-
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Sederhana Django</title>
+</head>
+<body>
+    <header>
+        <h1><a href="/">Blog Saya</a></h1>
+    </header>
     {% for post in posts %}
-        <article class="post">
-<h2>
-    <a href="{% url 'post_detail' pk=post.pk %}">
-        {{ post.title }}
-    </a>
-</h2>
-            <p>{{ post.text|linebreaksbr }}</p>
-
-            <small>
-                Dibuat: {{ post.created_date }}
-            </small>
-        </article>
-
-    {% empty %}
-        <p>Belum ada postingan.</p>
+    <article>
+        <h2><a href="">{{ post.title }}</a></h2>
+        <p>Published: {{ post.published_date }}</p>
+        <p>{{ post.text | linebreaksbr }}</p>
+    </article>
     {% endfor %}
-
-{% endblock %}
+</body>
+</html>
